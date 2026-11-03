@@ -1,0 +1,8 @@
+{
+  "name": "OTO MAIL ",
+  "description": "Clean and secure email client and sign-in portal with responsive authentication.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

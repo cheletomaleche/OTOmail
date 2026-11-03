@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      // Compatibility shim for browser extensions attempting to overwrite window.fetch
+      (function() {
+        try {
+          var origFetch = window.fetch;
+          var activeFetch = typeof origFetch === 'function' ? origFetch.bind(window) : origFetch;
+          Object.defineProperty(window, 'fetch', {
+            get: function() {
+              return activeFetch;
+            },
+            set: function(fn) {
+              activeFetch = fn;
+            },
+            configurable: true,
+            enumerable: true
+          });
+        } catch (e) {
+          // Silently proceed if window.fetch cannot be reconfigured
+        }
+
+        // Suppress unhandled errors injected by third-party browser extensions
+        window.addEventListener('error', function(e) {
+          if (e.filename && (e.filename.startsWith('chrome-extension://') || e.filename.startsWith('moz-extension://'))) {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          }
+        }, true);
+      })();
+    </script>
+    <title>OTO MAIL</title>
+    <meta name="description" content="Clean and secure email client and sign-in portal with responsive authentication." />
+    <meta property="og:title" content="OTO MAIL" />
+    <meta property="og:description" content="Clean and secure email client and sign-in portal with responsive authentication." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
